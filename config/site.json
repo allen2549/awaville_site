@@ -1,0 +1,27 @@
+{
+  "_doc": "Configuração central da página. Para publicar uma build: preencha version, date (AAAA-MM-DD), size_bytes e url do sistema. Campo vazio/null = download indisponível. Não invente valores.",
+  "status": "Em desenvolvimento (indev)",
+  "current_version": "guild 19122026",
+  "bug_report": {
+    "url": "",
+    "label": "Reportar um bug"
+  },
+  "downloads": [
+    {
+      "os": "windows",
+      "label": "Windows",
+      "version": "guild 19122026",
+      "date": "2026-12-19",
+      "size_bytes": 462687512,
+      "url": "https://drive.google.com/uc?export=download&id=10QKtQfcGCk17wTxrwCLTqjEwOpdZNbsr"
+    },
+    {
+      "os": "linux",
+      "label": "Linux",
+      "version": null,
+      "date": null,
+      "size_bytes": null,
+      "url": null
+    }
+  ]
+}

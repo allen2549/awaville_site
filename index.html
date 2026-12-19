@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AwaVille — Pequenas histórias, grandes possibilidades</title>
+  <meta name="description" content="AwaVille é um jogo independente de simulação de vida, acolhedor e brasileiro. Crie seus Awafolks, construa sua casa e acompanhe gerações.">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta property="og:title" content="AwaVille — Pequenas histórias, grandes possibilidades">
+  <meta property="og:description" content="Uma vida inteira para criar, viver e descobrir.">
+  <meta property="og:image" content="assets/img/diorama.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <link rel="preload" href="assets/fonts/PlusJakartaSans-wght.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/Fredoka-wdth-wght.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="hud" id="topo">
+    <a class="hud-logo" href="#topo" aria-label="AwaVille, início">
+      <img src="assets/img/logo.svg" alt="" width="34" height="34">
+      <span>AwaVille</span>
+    </a>
+    <nav class="hud-nav" aria-label="Seções">
+      <a href="#sobre">O jogo</a>
+      <a href="#sistemas">Sistemas</a>
+      <a href="#construcao">Desenvolvimento</a>
+    </nav>
+    <a class="pill pill-primary hud-cta" href="#download">Baixar</a>
+  </header>
+
+  <main id="conteudo">
+    <!-- Apresentação + diorama -->
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="hero-text">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Simulação de vida · em desenvolvimento</p>
+        <h1 id="hero-titulo">Pequenas histórias, <em>grandes possibilidades.</em></h1>
+        <p class="lead">Uma vida inteira para criar, viver e descobrir.</p>
+        <div class="hero-actions">
+          <a class="pill pill-primary pill-lg" href="#download">Baixar a versão de testes</a>
+          <a class="pill pill-ghost pill-lg" href="#sistemas">Conhecer o jogo</a>
+        </div>
+      </div>
+
+      <figure class="diorama" id="diorama" aria-label="Ilha de brinquedo do AwaVille: uma casa amarela com Awafolks de várias idades, gatos, um carro e uma moto">
+        <canvas id="diorama-canvas" aria-hidden="true"></canvas>
+        <img class="diorama-fallback" id="diorama-fallback" src="assets/img/diorama.jpg" alt="Ilha do AwaVille com Awafolks, gatos, casa, carro e moto" hidden>
+        <div class="bubble" id="diorama-bubble" hidden aria-hidden="true"><i class="ico"></i></div>
+        <div class="diorama-loading" id="diorama-loading" role="status">
+          <span class="spinner" aria-hidden="true"></span> <span id="diorama-status">Montando a vizinhança…</span>
+        </div>
+        <figcaption class="diorama-bar" id="diorama-bar" hidden>
+          <button class="pill pill-icon" type="button" id="spin-left" aria-label="Girar a ilha para a esquerda">&#x27F2;</button>
+          <button class="pill pill-hello" type="button" id="say-hello">Dar um oi 👋</button>
+          <button class="pill pill-icon" type="button" id="spin-right" aria-label="Girar a ilha para a direita">&#x27F3;</button>
+          <span class="diorama-hint">Arraste para girar · clique num Awafolk</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- Sobre -->
+    <section class="section about" id="sobre" aria-labelledby="sobre-titulo">
+      <div class="panel about-panel reveal">
+        <h2 id="sobre-titulo">Uma vida inteira para criar, viver e descobrir.</h2>
+        <p>AwaVille é um jogo independente de simulação de vida, inspirado nos grandes clássicos do gênero e desenvolvido com uma identidade própria, acolhedora e brasileira.</p>
+        <p>Crie seus Awafolks, construa sua casa, desenvolva relacionamentos, acompanhe gerações e descubra as pequenas surpresas que tornam cada vida única.</p>
+        <p>Com uma estética 3D estilizada e câmera isométrica, AwaVille busca proporcionar uma experiência acessível, inclusive para computadores mais modestos.</p>
+        <p class="quote">Porque uma grande história não precisa de gráficos ultrarrealistas para ser inesquecível.</p>
+      </div>
+    </section>
+
+    <!-- Sistemas -->
+    <section class="section" id="sistemas" aria-labelledby="sistemas-titulo">
+      <header class="section-head reveal">
+        <p class="eyebrow">Viva do seu jeito</p>
+        <h2 id="sistemas-titulo">O que já dá para fazer em AwaVille</h2>
+        <p class="muted">Tudo o que aparece aqui já existe na versão de desenvolvimento, ainda em evolução.</p>
+      </header>
+      <ul class="cards" role="list">
+        <li class="card reveal"><span class="tile"><i class="ico ico-shirt"></i></span>
+          <h3>Crie seu Awafolk</h3><p>Personalize aparência, roupas, personalidade, traços e interesses.</p></li>
+        <li class="card reveal"><span class="tile"><i class="ico ico-house"></i></span>
+          <h3>Construa seu lar</h3><p>Paredes, pisos, telhados, escadas sob medida e um catálogo cheio de móveis para decorar.</p></li>
+        <li class="card reveal"><span class="tile"><i class="ico ico-heart"></i></span>
+          <h3>Relacionamentos</h3><p>Conversas, amizades, namoros, casamentos e laços de família.</p></li>
+        <li class="card reveal"><span class="tile"><i class="ico ico-book"></i></span>
+          <h3>Memórias</h3><p>Cada Awafolk guarda o que viveu e o que testemunhou, e conta as novidades para os outros.</p></li>
+        <li class="card reveal"><span class="tile"><i class="ico ico-briefcase"></i></span>
+          <h3>Carreiras</h3><p>Empregos, habilidades de 0 a 10 e carreiras ativas, como faxina e o mercadinho do bairro.</p></li>
+        <li class="card reveal"><span class="tile"><i class="ico ico-cake"></i></span>
+          <h3>Gerações</h3><p>Do recém-nascido ao idoso: gravidez, infância, escola e famílias que crescem.</p></li>
+        <li class="card reveal"><span class="tile"><i class="ico ico-paw"></i></span>
+          <h3>Pets</h3><p>Gatos que dormem, brincam, pedem carinho e fazem parte da rotina da casa.</p></li>
+        <li class="card reveal"><span class="tile"><i class="ico ico-car"></i></span>
+          <h3>Mobilidade</h3><p>Carros e motos da família, trânsito pelas ruas e vagas para estacionar.</p></li>
+        <li class="card reveal"><span class="tile"><i class="ico ico-rain"></i></span>
+          <h3>Um mundo vivo</h3><p>Vizinhos com vida própria, estações, chuva, festas e tradições brasileiras.</p></li>
+      </ul>
+    </section>
+
+    <!-- Em construção -->
+    <section class="section" id="construcao" aria-labelledby="construcao-titulo">
+      <div class="split">
+        <div class="panel build-panel reveal">
+          <span class="tile tile-brand"><i class="ico ico-hammer"></i></span>
+          <h2 id="construcao-titulo">Um mundo em construção</h2>
+          <p>AwaVille ainda está sendo desenvolvido.</p>
+          <p>Novos bairros, objetos, interações, personagens e possibilidades serão adicionados ao longo do desenvolvimento.</p>
+          <p>Cada versão representa mais um passo na construção de um simulador de vida divertido, imersivo e cheio de personalidade.</p>
+          <p class="status-line"><span class="pill pill-soft" data-site="status">Em desenvolvimento</span>
+            <span class="pill pill-soft">Versão <strong data-site="current_version">—</strong></span></p>
+        </div>
+        <div class="panel simple-panel reveal">
+          <img src="assets/img/encontro-na-praca.jpg" alt="Dois Awafolks conversando ao lado de um banco de praça e de um vaso de planta" width="900" height="720" loading="lazy">
+          <div class="simple-text">
+            <h2>Simples na aparência. Rico em histórias.</h2>
+            <p>AwaVille nasce da ideia de que a diversão não depende de gráficos complexos ou computadores poderosos.</p>
+            <p>Nossa proposta é criar um jogo leve, acessível e envolvente, capaz de proporcionar boas risadas, momentos de tranquilidade e histórias que valem a pena lembrar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Downloads -->
+    <section class="section" id="download" aria-labelledby="download-titulo">
+      <header class="section-head reveal">
+        <p class="eyebrow">Testes públicos</p>
+        <h2 id="download-titulo">Baixe e jogue</h2>
+      </header>
+
+      <div class="downloads" id="downloads" aria-live="polite">
+        <!-- Preenchido por js/main.js a partir de config/site.json. Sem JavaScript, o aviso abaixo continua valendo. -->
+        <noscript><p class="panel">Ative o JavaScript para ver as builds disponíveis.</p></noscript>
+      </div>
+
+      <aside class="warning reveal" aria-labelledby="aviso-titulo">
+        <span class="tile tile-warn" aria-hidden="true">!</span>
+        <div>
+          <h3 id="aviso-titulo">Versão experimental de desenvolvimento</h3>
+          <p>Esta versão do AwaVille é destinada a testes. Bugs, problemas de desempenho, funcionalidades incompletas e incompatibilidades podem ocorrer. Saves poderão se tornar incompatíveis com versões futuras.</p>
+          <p>Ao jogar, você poderá contribuir com o desenvolvimento reportando problemas e compartilhando sugestões.</p>
+          <a class="pill pill-ghost" data-bug-link href="#" aria-disabled="true">Reportar um bug</a>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <img src="assets/img/logo.svg" alt="" width="40" height="40">
+      <div>
+        <strong>AwaVille</strong>
+        <span>Desenvolvido por awadev</span>
+      </div>
+    </div>
+    <dl class="footer-meta">
+      <div><dt>Status</dt><dd data-site="status">Em desenvolvimento</dd></div>
+      <div><dt>Versão atual</dt><dd data-site="current_version">—</dd></div>
+      <div><dt>Bugs e sugestões</dt><dd><a data-bug-link href="#" aria-disabled="true">Reportar um bug</a></dd></div>
+    </dl>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

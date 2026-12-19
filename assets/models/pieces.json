@@ -1,0 +1,118 @@
+{
+ "cabelo__cacheado_longo": {
+  "mesh": "kp_cabelo__cacheado_longo",
+  "hides_groups": []
+ },
+ "parte_de_cima__camisa_tropical": {
+  "mesh": "kp_parte_de_cima__camisa_tropical",
+  "hides_groups": [
+   "body_bracos",
+   "body_tronco"
+  ]
+ },
+ "parte_de_baixo__saia_jeans": {
+  "mesh": "kp_parte_de_baixo__saia_jeans",
+  "hides_groups": [
+   "body_quadril"
+  ]
+ },
+ "calcados__sandalia": {
+  "mesh": "kp_calcados__sandalia",
+  "hides_groups": [
+   "body_pes"
+  ]
+ },
+ "brincos__argolas_douradas_largas": {
+  "mesh": "kp_brincos__argolas_douradas_largas",
+  "hides_groups": []
+ },
+ "cabelo__curto_com_risca": {
+  "mesh": "kp_cabelo__curto_com_risca",
+  "hides_groups": []
+ },
+ "barba__barba_contornada": {
+  "mesh": "kp_barba__barba_contornada",
+  "hides_groups": []
+ },
+ "parte_de_cima__camiseta_simples": {
+  "mesh": "kp_parte_de_cima__camiseta_simples",
+  "hides_groups": [
+   "body_tronco"
+  ]
+ },
+ "parte_de_baixo__bermuda_clara": {
+  "mesh": "kp_parte_de_baixo__bermuda_clara",
+  "hides_groups": [
+   "body_quadril"
+  ]
+ },
+ "calcados__tenis": {
+  "mesh": "kp_calcados__tenis",
+  "hides_groups": [
+   "body_pes"
+  ]
+ },
+ "barba__barba_longa_branca": {
+  "mesh": "kp_barba__barba_longa_branca",
+  "hides_groups": []
+ },
+ "adereco__chapeu_de_palha": {
+  "mesh": "kp_adereco__chapeu_de_palha",
+  "hides_groups": []
+ },
+ "parte_de_cima__camisa_de_linho": {
+  "mesh": "kp_parte_de_cima__camisa_de_linho",
+  "hides_groups": [
+   "body_antebracos",
+   "body_bracos",
+   "body_tronco"
+  ]
+ },
+ "parte_de_baixo__calca_marrom": {
+  "mesh": "kp_parte_de_baixo__calca_marrom",
+  "hides_groups": [
+   "body_canelas",
+   "body_quadril"
+  ]
+ },
+ "calcados__sapato_marrom": {
+  "mesh": "kp_calcados__sapato_marrom",
+  "hides_groups": [
+   "body_pes"
+  ]
+ },
+ "cabelo__cachos_presos": {
+  "mesh": "kp_cabelo__cachos_presos",
+  "hides_groups": []
+ },
+ "peca_unica__vestido_floral_curto": {
+  "mesh": "kp_peca_unica__vestido_floral_curto",
+  "hides_groups": [
+   "body_quadril",
+   "body_tronco"
+  ]
+ },
+ "cabelo__black_power": {
+  "mesh": "kp_cabelo__black_power",
+  "hides_groups": []
+ },
+ "parte_de_cima__moletom_oliva": {
+  "mesh": "kp_parte_de_cima__moletom_oliva",
+  "hides_groups": [
+   "body_antebracos",
+   "body_bracos",
+   "body_tronco"
+  ]
+ },
+ "parte_de_baixo__jeans_reto": {
+  "mesh": "kp_parte_de_baixo__jeans_reto",
+  "hides_groups": [
+   "body_canelas",
+   "body_quadril"
+  ]
+ },
+ "fones__fones_no_pescoco": {
+  "mesh": "kp_fones__fones_no_pescoco",
+  "hides_groups": []
+ }
+}

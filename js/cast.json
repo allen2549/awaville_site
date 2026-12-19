@@ -1,0 +1,323 @@
+{
+  "_doc": "Elenco e cenografia do diorama. Metros, chão em y=0, rua na frente (+z). rot em graus (eixo y). Peças = chaves de assets/kube/kube_meta.json 'pieces'. Depois de mudar peças/animações/objetos: cd website/tools && npm run prepare. Gato com 'pair' fica na posição do par de carinho do jogo (assets/kube_cat/cat_pairs.json) em relação ao Awafolk.",
+  "awafolks": [
+    {
+      "id": "lia",
+      "age": "adult",
+      "skin": "#C98E67",
+      "eyes": 1,
+      "mouth": 0,
+      "pieces": [
+        "cabelo__cacheado_longo",
+        "parte_de_cima__camisa_tropical",
+        "parte_de_baixo__saia_jeans",
+        "calcados__sandalia",
+        "brincos__argolas_douradas_largas"
+      ],
+      "anim": "AF_Talk",
+      "pos": [
+        -1.9,
+        0,
+        1.9
+      ],
+      "rot": 110
+    },
+    {
+      "id": "caio",
+      "age": "adult",
+      "skin": "#7A4B32",
+      "eyes": 0,
+      "mouth": 3,
+      "pieces": [
+        "cabelo__curto_com_risca",
+        "barba__barba_contornada",
+        "parte_de_cima__camiseta_simples",
+        "parte_de_baixo__bermuda_clara",
+        "calcados__tenis"
+      ],
+      "anim": "AF_Laugh",
+      "pos": [
+        -0.9,
+        0,
+        1.0
+      ],
+      "rot": -20
+    },
+    {
+      "id": "seu_bento",
+      "age": "elder",
+      "skin": "#E0B48F",
+      "eyes": 4,
+      "mouth": 1,
+      "pieces": [
+        "barba__barba_longa_branca",
+        "adereco__chapeu_de_palha",
+        "parte_de_cima__camisa_de_linho",
+        "parte_de_baixo__calca_marrom",
+        "calcados__sapato_marrom"
+      ],
+      "anim": "AF_Wave",
+      "pos": [
+        1.4,
+        0,
+        3.0
+      ],
+      "rot": 40
+    },
+    {
+      "id": "nina",
+      "age": "child",
+      "skin": "#A86B4A",
+      "eyes": 1,
+      "mouth": 4,
+      "pieces": [
+        "cabelo__cachos_presos",
+        "peca_unica__vestido_floral_curto",
+        "calcados__tenis"
+      ],
+      "anim": "AF_Cat_Pet_Loop",
+      "pos": [
+        -3.7,
+        0,
+        0.9
+      ],
+      "rot": 20,
+      "sync": true
+    },
+    {
+      "id": "davi",
+      "age": "teen",
+      "skin": "#5E3A28",
+      "eyes": 2,
+      "mouth": 3,
+      "pieces": [
+        "cabelo__black_power",
+        "parte_de_cima__moletom_oliva",
+        "parte_de_baixo__jeans_reto",
+        "calcados__tenis",
+        "fones__fones_no_pescoco"
+      ],
+      "anim": "AF_Idle_Gesture",
+      "pos": [
+        5.75,
+        0,
+        0.7
+      ],
+      "rot": 15
+    }
+  ],
+  "cats": [
+    {
+      "id": "pitoco",
+      "anim": "pet_loop",
+      "fur": "#E39B4B",
+      "pair": "nina"
+    },
+    {
+      "id": "jabuti",
+      "anim": "sleep",
+      "pos": [
+        -0.9,
+        0,
+        -0.35
+      ],
+      "rot": 30,
+      "fur": "#4A4A50"
+    }
+  ],
+  "objects": [
+    "fiorde_alazao",
+    "onda_sonho",
+    "vegetacao_ipe_amarelo",
+    "coqueiro",
+    "vegetacao_bananeira_em_touceira",
+    "banco_de_praca",
+    "poste_rede_eletrica",
+    "infra_caixa_correio",
+    "vaso_kube_entrada",
+    "porta_kube_azul",
+    "janela_kube_colonial",
+    "caminha_de_gato",
+    "cerca_viva",
+    "vegetacao_hortensia",
+    "bandeirolas_feira"
+  ],
+  "props": [
+    {
+      "id": "fiorde_alazao",
+      "pos": [
+        3.3,
+        0,
+        0.5
+      ],
+      "rot": 0
+    },
+    {
+      "id": "onda_sonho",
+      "pos": [
+        5.1,
+        0,
+        -0.6
+      ],
+      "rot": 160
+    },
+    {
+      "id": "vegetacao_ipe_amarelo",
+      "pos": [
+        2.9,
+        0,
+        -3.7
+      ],
+      "rot": 0
+    },
+    {
+      "id": "coqueiro",
+      "pos": [
+        -5.4,
+        0,
+        2.3
+      ],
+      "rot": 0
+    },
+    {
+      "id": "vegetacao_bananeira_em_touceira",
+      "pos": [
+        -5.5,
+        0,
+        -0.4
+      ],
+      "rot": 40
+    },
+    {
+      "id": "banco_de_praca",
+      "pos": [
+        0.4,
+        0,
+        3.45
+      ],
+      "rot": 0
+    },
+    {
+      "id": "poste_rede_eletrica",
+      "pos": [
+        -4.9,
+        0,
+        3.55
+      ],
+      "rot": 0
+    },
+    {
+      "id": "infra_caixa_correio",
+      "pos": [
+        2.3,
+        0,
+        2.75
+      ],
+      "rot": 0
+    },
+    {
+      "id": "vaso_kube_entrada",
+      "pos": [
+        -3.1,
+        0,
+        -0.5
+      ],
+      "rot": 0
+    },
+    {
+      "id": "caminha_de_gato",
+      "pos": [
+        -0.9,
+        0,
+        -0.35
+      ],
+      "rot": 30
+    },
+    {
+      "id": "cerca_viva",
+      "pos": [
+        -4.6000000000000005,
+        0,
+        3.2
+      ],
+      "rot": 0
+    },
+    {
+      "id": "cerca_viva",
+      "pos": [
+        -3.6,
+        0,
+        3.2
+      ],
+      "rot": 0
+    },
+    {
+      "id": "cerca_viva",
+      "pos": [
+        -5.6000000000000005,
+        0,
+        3.2
+      ],
+      "rot": 0
+    },
+    {
+      "id": "vegetacao_hortensia",
+      "pos": [
+        0.6,
+        0,
+        -0.5
+      ],
+      "rot": 0
+    },
+    {
+      "id": "porta_kube_azul",
+      "pos": [
+        -2.0,
+        0,
+        -1.0
+      ],
+      "rot": 0,
+      "wall": true
+    },
+    {
+      "id": "janela_kube_colonial",
+      "pos": [
+        -4.2,
+        0.9,
+        -1.0
+      ],
+      "rot": 0,
+      "wall": true
+    },
+    {
+      "id": "janela_kube_colonial",
+      "pos": [
+        -0.3,
+        0.9,
+        -1.0
+      ],
+      "rot": 0,
+      "wall": true
+    },
+    {
+      "id": "bandeirolas_feira",
+      "pos": [
+        -1.6,
+        0,
+        1.4
+      ],
+      "rot": 45
+    }
+  ],
+  "reactions": {
+    "awafolk": [
+      "AF_Cheer",
+      "AF_Clap",
+      "AF_Dance"
+    ],
+    "cat": [
+      "meow",
+      "greet"
+    ]
+  }
+}
