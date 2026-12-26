@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AwaVille — Pequenas histórias, grandes possibilidades</title>
-  <meta name="description" content="AwaVille é um jogo independente de simulação de vida, acolhedor e brasileiro. Crie seus Awafolks, construa sua casa e acompanhe gerações.">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="AwaVille é um jogo independente de simulação de vida, acolhedor e brasileiro. Crie seus Awafolks, construa sua casa, curta a praia e o boteco e acompanhe gerações.">
+  <meta name="theme-color" content="#CFE4F6">
   <meta property="og:title" content="AwaVille — Pequenas histórias, grandes possibilidades">
-  <meta property="og:description" content="Uma vida inteira para criar, viver e descobrir.">
-  <meta property="og:image" content="assets/img/diorama.jpg">
+  <meta property="og:description" content="Uma vida inteira para criar, viver e descobrir. Agora com praia, boteco, novas carreiras, imóveis e um visual novo.">
+  <meta property="og:image" content="assets/img/shots/hero-alphaville.jpg">
   <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
-  <link rel="preload" href="assets/fonts/PlusJakartaSans-wght.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/Fredoka-wdth-wght.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/PlusJakartaSans-wght.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <script type="importmap">
     {
@@ -31,26 +31,260 @@
       <span>AwaVille</span>
     </a>
     <nav class="hud-nav" aria-label="Seções">
-      <a href="#sobre">O jogo</a>
-      <a href="#sistemas">Sistemas</a>
-      <a href="#construcao">Desenvolvimento</a>
+      <a href="#novidades">Novidades</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#sistemas">O jogo</a>
+      <a href="#vizinhanca">Diorama</a>
     </nav>
     <a class="pill pill-primary hud-cta" href="#download">Baixar</a>
   </header>
 
   <main id="conteudo">
-    <!-- Apresentação + diorama -->
+    <!-- Herói: foto do jogo em tela cheia, logo grande e os dois Awafolks do menu -->
     <section class="hero" aria-labelledby="hero-titulo">
-      <div class="hero-text">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Simulação de vida · em desenvolvimento</p>
-        <h1 id="hero-titulo">Pequenas histórias, <em>grandes possibilidades.</em></h1>
-        <p class="lead">Uma vida inteira para criar, viver e descobrir.</p>
+      <div class="hero-bg" aria-hidden="true">
+        <img src="assets/img/shots/hero-alphaville.jpg" alt="" fetchpriority="high">
+      </div>
+      <img class="hero-kube hero-kube-left" src="assets/img/shots/retrato-1.webp" alt="" aria-hidden="true">
+      <img class="hero-kube hero-kube-right" src="assets/img/shots/retrato-2.webp" alt="" aria-hidden="true">
+      <div class="hero-card">
+        <h1 id="hero-titulo">
+          <img class="hero-logo" src="assets/img/shots/logo-awaville.webp" alt="AwaVille" width="900" height="416">
+          <span class="hero-tagline">Pequenas histórias, <em>grandes possibilidades.</em></span>
+        </h1>
+        <p class="lead">Um simulador de vida brasileiro, aconchegante e cheio de gente. Crie seus Awafolks, construa a casa, vá à praia, puxe um samba no boteco e acompanhe gerações.</p>
         <div class="hero-actions">
           <a class="pill pill-primary pill-lg" href="#download">Baixar a versão de testes</a>
-          <a class="pill pill-ghost pill-lg" href="#sistemas">Conhecer o jogo</a>
+          <a class="pill pill-ghost pill-lg" href="#novidades">O que há de novo</a>
+        </div>
+        <p class="hero-version"><span class="dot" aria-hidden="true"></span> <span data-site="status">Em desenvolvimento</span> · <strong data-site="current_version">—</strong></p>
+      </div>
+      <a class="scroll-hint" href="#novidades" aria-label="Rolar para as novidades"><span></span></a>
+    </section>
+
+    <div class="wave wave-into-paper" aria-hidden="true"></div>
+
+    <!-- Novidades desta build -->
+    <section class="paper" id="novidades" aria-labelledby="novidades-titulo">
+      <div class="section">
+        <header class="section-head center reveal">
+          <span class="sticker sticker-sun">Build 26/12/2026</span>
+          <h2 id="novidades-titulo">A maior atualização até agora</h2>
+          <p class="muted">A vila ganhou mar, areia e um boteco de esquina. Veio também gente nova para trabalhar, prédios para alugar e um visual inteiro refeito para rodar liso em computador modesto.</p>
+        </header>
+
+        <!-- Praia -->
+        <article class="feature reveal">
+          <div class="feature-media">
+            <figure class="snap snap-tilt-l">
+              <img src="assets/img/shots/orla.jpg" alt="Vista do alto da Alphaville: enseada azul, praia de areia e serra coberta de mata" loading="lazy" width="1440" height="900">
+            </figure>
+            <figure class="snap snap-small snap-tilt-r">
+              <img src="assets/img/shots/prainha.jpg" alt="Quiosque Coco Loco na praia, com guarda-sóis e mesas de praia" loading="lazy" width="1600" height="683">
+            </figure>
+          </div>
+          <div class="feature-text">
+            <span class="sticker">Novo!</span>
+            <h3>A Alphaville virou vila de praia</h3>
+            <p>Agora tem enseada, mar aberto, serra com mata, barcos no horizonte, aves e o barulhinho das ondas. Dá para nadar a praia inteira.</p>
+            <ul class="ticks">
+              <li>Espreguiçadeira, banho de sol com protetor (ou sem, e aí é queimadura) e vôlei de praia</li>
+              <li>Quiosque, vendedores de milho verde e picolé e luau com fogueira</li>
+              <li>Salva-vidas de plantão, bandeiras de risco e resgate no mar</li>
+              <li>Roupas de praia novas para os Awafolks</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Boteco -->
+        <article class="feature feature-flip reveal">
+          <div class="feature-media">
+            <figure class="snap snap-tilt-r">
+              <img src="assets/img/shots/pagode.jpg" alt="Noite de pagode no boteco: Awafolks dançando entre as mesas e a sinuca" loading="lazy" width="1600" height="683">
+            </figure>
+            <figure class="snap snap-small snap-tilt-l">
+              <img src="assets/img/shots/boteco-dia.jpg" alt="Fachada do Boteco Cafuné, amarela e verde com toldo listrado" loading="lazy" width="1600" height="683">
+            </figure>
+          </div>
+          <div class="feature-text">
+            <span class="sticker sticker-coral">Novo!</span>
+            <h3>Boteco Cafuné, o seu boteco de esquina</h3>
+            <p>Mesa de plástico amarela, azulejo, cardápio no quadro e fiado só amanhã. Os Awafolks pedem, comem, brindam e às vezes passam da conta.</p>
+            <ul class="ticks">
+              <li>Roda de samba com instrumento de verdade, karaokê, dominó e sinuca</li>
+              <li>Futebol na TV e programação da semana: pagode, karaokê, feijoada…</li>
+              <li>Atendimento no balcão e na mesa, e a habilidade Bartender</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Carreiras -->
+        <article class="feature reveal">
+          <div class="feature-media">
+            <figure class="snap snap-tilt-l">
+              <img src="assets/img/shots/garcom.jpg" alt="Garçom do boteco anotando o pedido de uma mesa" loading="lazy" width="1600" height="683">
+            </figure>
+            <figure class="snap snap-small snap-tilt-r">
+              <img src="assets/img/shots/milho.jpg" alt="Vendedor de milho verde servindo na praia" loading="lazy" width="1600" height="683">
+            </figure>
+          </div>
+          <div class="feature-text">
+            <span class="sticker sticker-teal">Novo!</span>
+            <h3>Carreiras ativas: vá trabalhar junto</h3>
+            <p>Acompanhe seu Awafolk no expediente e ganhe salário pelo que ele faz de verdade.</p>
+            <ul class="ticks">
+              <li>Garçom, cozinheiro e bartender no boteco</li>
+              <li>Quiosqueiro, vendedor ambulante, salva-vidas e músico de roda</li>
+              <li>Funcionários de fora chegam para o turno e vão embora quando acaba o expediente</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- CAF -->
+        <article class="feature feature-flip reveal">
+          <div class="feature-media">
+            <figure class="snap snap-tilt-r">
+              <img src="assets/img/shots/caf-foto.jpg" alt="Estúdio de fotos do Criar um Awafolk com a família inteira posando no sofá" loading="lazy" width="1600" height="900">
+            </figure>
+            <figure class="snap snap-small snap-tilt-l">
+              <img src="assets/img/shots/caf-gato.jpg" alt="Criando um gato: pelagem e personalidade" loading="lazy" width="1600" height="900">
+            </figure>
+          </div>
+          <div class="feature-text">
+            <span class="sticker sticker-sun">Refeito</span>
+            <h3>Criar um Awafolk, do jeito clássico</h3>
+            <p>Criar um Awafolk e a interface do jogo foram refeitos no molde dos clássicos do gênero: Vida, Compra, Construção, Mapa e Vizinhança, tudo à mão.</p>
+            <ul class="ticks">
+              <li>Estúdio fotográfico e foto da família com poses</li>
+              <li>Formato da cabeça e do corpo ajustáveis</li>
+              <li>Gatos no mesmo fluxo: pelagem, cor e personalidade</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Imóveis e empresas -->
+        <article class="feature reveal">
+          <div class="feature-media">
+            <figure class="snap snap-tilt-l">
+              <img src="assets/img/shots/praca.jpg" alt="Praça da Alphaville com chafariz, bancos e jardins floridos" loading="lazy" width="1600" height="683">
+            </figure>
+            <div class="note-card snap-tilt-r">
+              <span class="tile tile-brand"><i class="ico ico-city"></i></span>
+              <strong>Edifício Trigueiro</strong>
+              <span>Padaria no térreo e dois kitnets para alugar, na Alphaville.</span>
+            </div>
+          </div>
+          <div class="feature-text">
+            <span class="sticker sticker-coral">Novo!</span>
+            <h3>Imóveis e empresas</h3>
+            <p>Um lote pode ter várias unidades e várias famílias. Compre, alugue e administre o seu negócio.</p>
+            <ul class="ticks">
+              <li>Aluguel e condomínio entram na conta da semana</li>
+              <li>Painel de Patrimônio, empresas com mercadoria e estoque por unidade</li>
+              <li>Mudança pelo mapa e privacidade entre apartamentos</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Visual e desempenho -->
+        <article class="feature feature-flip reveal">
+          <div class="feature-media">
+            <figure class="snap snap-tilt-r">
+              <img src="assets/img/shots/interior-noite.jpg" alt="Casa vista de cima à noite, com as lâmpadas acesas iluminando os cômodos" loading="lazy" width="1600" height="623">
+            </figure>
+            <figure class="snap snap-small snap-tilt-l">
+              <img src="assets/img/shots/menu.jpg" alt="Nova tela de início com a escolha de vizinhança" loading="lazy" width="1280" height="720">
+            </figure>
+          </div>
+          <div class="feature-text">
+            <span class="sticker sticker-teal">Mais leve</span>
+            <h3>Visual novo, 30 FPS cravados</h3>
+            <p>O jogo mudou de renderizador para rodar bem em placas de vídeo simples e passou a usar câmera isométrica fixa.</p>
+            <ul class="ticks">
+              <li>Luz do dia em arco: manhã fria, meio-dia forte, tarde âmbar</li>
+              <li>Lâmpadas, janelas e sombras de contato refeitas, mata com sub-bosque</li>
+              <li>Tela de início, carregamento e miniaturas novas</li>
+              <li>Menos engasgos: trânsito, autonomia e anoitecer bem mais suaves</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Miudezas -->
+        <div class="extras reveal">
+          <h3>E mais um monte de coisa</h3>
+          <ul class="chips" role="list">
+            <li>6 escadas e 8 corrimãos novos</li>
+            <li>Pintura, conta-gotas e telhados melhorados</li>
+            <li>Câmera presa ao lote em Compra e Construção</li>
+            <li>Ônibus que abre a porta para a calçada</li>
+            <li>Pedestres e motoristas pela cidade</li>
+            <li>Sentar à mesa puxando a cadeira</li>
+            <li>Violão sem atravessar o braço</li>
+            <li>Tema musical da Dona Matinta</li>
+            <li>Lotes fechados escondem o interior</li>
+            <li>Zoom da isométrica de 5 a 34</li>
+          </ul>
         </div>
       </div>
+    </section>
 
+    <div class="wave wave-out-of-paper" aria-hidden="true"></div>
+
+    <!-- Galeria rolante -->
+    <section class="gallery-section" id="galeria" aria-labelledby="galeria-titulo">
+      <header class="section-head center reveal">
+        <p class="eyebrow">Direto do jogo</p>
+        <h2 id="galeria-titulo">Um passeio pela vila</h2>
+        <p class="muted">Capturas da versão de desenvolvimento. Arraste para o lado.</p>
+      </header>
+      <ul class="gallery" role="list" tabindex="0" aria-label="Capturas do jogo">
+        <li><figure><img src="assets/img/shots/luau.jpg" alt="Luau com fogueira na areia à noite" loading="lazy"><figcaption>Luau na praia</figcaption></figure></li>
+        <li><figure><img src="assets/img/shots/domino.jpg" alt="Awafolks jogando dominó na mesa do boteco" loading="lazy"><figcaption>Dominó no Cafuné</figcaption></figure></li>
+        <li><figure><img src="assets/img/shots/salva-vidas.jpg" alt="Awafolk resgatado pelo salva-vidas, com balões de coração e sorriso" loading="lazy"><figcaption>Salvo pelo salva-vidas</figcaption></figure></li>
+        <li><figure><img src="assets/img/shots/quiosque.jpg" alt="Quiosque aberto na praia com guarda-sóis" loading="lazy"><figcaption>Quiosque aberto</figcaption></figure></li>
+        <li><figure><img src="assets/img/shots/roupas-praia.jpg" alt="Quatro Awafolks com roupas de praia caminhando na areia" loading="lazy"><figcaption>Moda praia</figcaption></figure></li>
+        <li><figure><img src="assets/img/shots/caf-roupa.jpg" alt="Criar um Awafolk: escolha de roupa" loading="lazy"><figcaption>Provador do Criar um Awafolk</figcaption></figure></li>
+        <li><figure><img src="assets/img/shots/hero-alphaville.jpg" alt="Alphaville vista de cima na isométrica" loading="lazy"><figcaption>Alphaville vista de cima</figcaption></figure></li>
+      </ul>
+    </section>
+
+    <!-- Sistemas -->
+    <section class="section" id="sistemas" aria-labelledby="sistemas-titulo">
+      <header class="section-head reveal">
+        <p class="eyebrow">Viva do seu jeito</p>
+        <h2 id="sistemas-titulo">O que já dá para fazer em AwaVille</h2>
+        <p class="muted">Tudo isto já existe na versão de desenvolvimento e continua evoluindo.</p>
+      </header>
+      <ul class="cards" role="list">
+        <li class="card reveal"><span class="tile"><i class="ico ico-shirt"></i></span>
+          <h3>Crie seu Awafolk</h3><p>Aparência, roupas, personalidade, traços e interesses. Monte a família inteira, gatos inclusive.</p></li>
+        <li class="card reveal"><span class="tile"><i class="ico ico-house"></i></span>
+          <h3>Construa seu lar</h3><p>Paredes, pisos, telhados, escadas sob medida, piscina e um catálogo cheio de móveis.</p></li>
+        <li class="card reveal"><span class="tile"><i class="ico ico-heart"></i></span>
+          <h3>Relacionamentos</h3><p>Conversas, rodas de papo, amizades, namoros, casamentos e laços de família.</p></li>
+        <li class="card reveal"><span class="tile"><i class="ico ico-book"></i></span>
+          <h3>Memórias</h3><p>Cada Awafolk guarda o que viveu e o que viu, e conta as novidades para os outros.</p></li>
+        <li class="card reveal"><span class="tile"><i class="ico ico-briefcase"></i></span>
+          <h3>Carreiras</h3><p>Empregos, habilidades de 0 a 10 e carreiras ativas no mercadinho, no boteco e na praia.</p></li>
+        <li class="card reveal"><span class="tile"><i class="ico ico-cake"></i></span>
+          <h3>Gerações</h3><p>Do recém-nascido ao idoso: gravidez, primeira infância, escola e famílias que crescem.</p></li>
+        <li class="card reveal"><span class="tile"><i class="ico ico-paw"></i></span>
+          <h3>Pets</h3><p>Gatos que dormem, brincam, pedem carinho e fazem parte da rotina da casa.</p></li>
+        <li class="card reveal"><span class="tile"><i class="ico ico-car"></i></span>
+          <h3>Mobilidade</h3><p>Carros, motos e ônibus, pedestres pelas calçadas e vaga para estacionar.</p></li>
+        <li class="card reveal"><span class="tile"><i class="ico ico-rain"></i></span>
+          <h3>Um mundo vivo</h3><p>Vizinhos com vida própria, estações, chuva, festas e tradições brasileiras.</p></li>
+      </ul>
+    </section>
+
+    <!-- Diorama 3D -->
+    <section class="section diorama-section" id="vizinhanca" aria-labelledby="vizinhanca-titulo">
+      <div class="diorama-text reveal">
+        <p class="eyebrow">Brinque um pouco</p>
+        <h2 id="vizinhanca-titulo">Dê um oi para a vizinhança</h2>
+        <p class="muted">Uma ilha de brinquedo com Awafolks, gatos, casa, carro e moto montados com os modelos do jogo. Gire a ilha e clique em alguém.</p>
+        <p class="quote">Uma grande história não precisa de gráficos ultrarrealistas para ser inesquecível.</p>
+      </div>
       <figure class="diorama" id="diorama" aria-label="Ilha de brinquedo do AwaVille: uma casa amarela com Awafolks de várias idades, gatos, um carro e uma moto">
         <canvas id="diorama-canvas" aria-hidden="true"></canvas>
         <img class="diorama-fallback" id="diorama-fallback" src="assets/img/diorama.jpg" alt="Ilha do AwaVille com Awafolks, gatos, casa, carro e moto" hidden>
@@ -67,74 +301,29 @@
       </figure>
     </section>
 
-    <!-- Sobre -->
-    <section class="section about" id="sobre" aria-labelledby="sobre-titulo">
-      <div class="panel about-panel reveal">
-        <h2 id="sobre-titulo">Uma vida inteira para criar, viver e descobrir.</h2>
-        <p>AwaVille é um jogo independente de simulação de vida, inspirado nos grandes clássicos do gênero e desenvolvido com uma identidade própria, acolhedora e brasileira.</p>
-        <p>Crie seus Awafolks, construa sua casa, desenvolva relacionamentos, acompanhe gerações e descubra as pequenas surpresas que tornam cada vida única.</p>
-        <p>Com uma estética 3D estilizada e câmera isométrica, AwaVille busca proporcionar uma experiência acessível, inclusive para computadores mais modestos.</p>
-        <p class="quote">Porque uma grande história não precisa de gráficos ultrarrealistas para ser inesquecível.</p>
-      </div>
-    </section>
-
-    <!-- Sistemas -->
-    <section class="section" id="sistemas" aria-labelledby="sistemas-titulo">
-      <header class="section-head reveal">
-        <p class="eyebrow">Viva do seu jeito</p>
-        <h2 id="sistemas-titulo">O que já dá para fazer em AwaVille</h2>
-        <p class="muted">Tudo o que aparece aqui já existe na versão de desenvolvimento, ainda em evolução.</p>
-      </header>
-      <ul class="cards" role="list">
-        <li class="card reveal"><span class="tile"><i class="ico ico-shirt"></i></span>
-          <h3>Crie seu Awafolk</h3><p>Personalize aparência, roupas, personalidade, traços e interesses.</p></li>
-        <li class="card reveal"><span class="tile"><i class="ico ico-house"></i></span>
-          <h3>Construa seu lar</h3><p>Paredes, pisos, telhados, escadas sob medida e um catálogo cheio de móveis para decorar.</p></li>
-        <li class="card reveal"><span class="tile"><i class="ico ico-heart"></i></span>
-          <h3>Relacionamentos</h3><p>Conversas, amizades, namoros, casamentos e laços de família.</p></li>
-        <li class="card reveal"><span class="tile"><i class="ico ico-book"></i></span>
-          <h3>Memórias</h3><p>Cada Awafolk guarda o que viveu e o que testemunhou, e conta as novidades para os outros.</p></li>
-        <li class="card reveal"><span class="tile"><i class="ico ico-briefcase"></i></span>
-          <h3>Carreiras</h3><p>Empregos, habilidades de 0 a 10 e carreiras ativas, como faxina e o mercadinho do bairro.</p></li>
-        <li class="card reveal"><span class="tile"><i class="ico ico-cake"></i></span>
-          <h3>Gerações</h3><p>Do recém-nascido ao idoso: gravidez, infância, escola e famílias que crescem.</p></li>
-        <li class="card reveal"><span class="tile"><i class="ico ico-paw"></i></span>
-          <h3>Pets</h3><p>Gatos que dormem, brincam, pedem carinho e fazem parte da rotina da casa.</p></li>
-        <li class="card reveal"><span class="tile"><i class="ico ico-car"></i></span>
-          <h3>Mobilidade</h3><p>Carros e motos da família, trânsito pelas ruas e vagas para estacionar.</p></li>
-        <li class="card reveal"><span class="tile"><i class="ico ico-rain"></i></span>
-          <h3>Um mundo vivo</h3><p>Vizinhos com vida própria, estações, chuva, festas e tradições brasileiras.</p></li>
-      </ul>
-    </section>
-
-    <!-- Em construção -->
+    <!-- Ainda por vir -->
     <section class="section" id="construcao" aria-labelledby="construcao-titulo">
-      <div class="split">
-        <div class="panel build-panel reveal">
-          <span class="tile tile-brand"><i class="ico ico-hammer"></i></span>
-          <h2 id="construcao-titulo">Um mundo em construção</h2>
-          <p>AwaVille ainda está sendo desenvolvido.</p>
-          <p>Novos bairros, objetos, interações, personagens e possibilidades serão adicionados ao longo do desenvolvimento.</p>
-          <p>Cada versão representa mais um passo na construção de um simulador de vida divertido, imersivo e cheio de personalidade.</p>
-          <p class="status-line"><span class="pill pill-soft" data-site="status">Em desenvolvimento</span>
-            <span class="pill pill-soft">Versão <strong data-site="current_version">—</strong></span></p>
-        </div>
-        <div class="panel simple-panel reveal">
-          <img src="assets/img/encontro-na-praca.jpg" alt="Dois Awafolks conversando ao lado de um banco de praça e de um vaso de planta" width="900" height="720" loading="lazy">
-          <div class="simple-text">
-            <h2>Simples na aparência. Rico em histórias.</h2>
-            <p>AwaVille nasce da ideia de que a diversão não depende de gráficos complexos ou computadores poderosos.</p>
-            <p>Nossa proposta é criar um jogo leve, acessível e envolvente, capaz de proporcionar boas risadas, momentos de tranquilidade e histórias que valem a pena lembrar.</p>
-          </div>
-        </div>
-      </div>
+      <header class="section-head center reveal">
+        <p class="eyebrow">Um mundo em construção</p>
+        <h2 id="construcao-titulo">O que ainda vem por aí</h2>
+        <p class="muted">AwaVille é feito aos pouquinhos. Cada build é mais um passo, e alguns já estão no forno.</p>
+      </header>
+      <ol class="road" role="list">
+        <li class="road-card reveal"><span class="road-n">1</span><span class="stamp">Planejado</span>
+          <h3>Versão para Linux</h3><p>A build de testes hoje sai só para Windows. A de Linux vem depois.</p></li>
+        <li class="road-card reveal"><span class="road-n">2</span><span class="stamp">Planejado</span>
+          <h3>Prédios mais vivos</h3><p>Zelador e imóveis que se ocupam sozinhos ao longo do tempo.</p></li>
+        <li class="road-card reveal"><span class="road-n">3</span><span class="stamp">Sempre</span>
+          <h3>Mais vila</h3><p>Novos bairros, objetos, interações e personagens em cada versão.</p></li>
+      </ol>
     </section>
 
     <!-- Downloads -->
-    <section class="section" id="download" aria-labelledby="download-titulo">
-      <header class="section-head reveal">
+    <section class="section download-section" id="download" aria-labelledby="download-titulo">
+      <header class="section-head center reveal">
         <p class="eyebrow">Testes públicos</p>
         <h2 id="download-titulo">Baixe e jogue</h2>
+        <p class="muted">Grátis, em desenvolvimento e cheio de amor (e de bugs, provavelmente).</p>
       </header>
 
       <div class="downloads" id="downloads" aria-live="polite">
@@ -146,8 +335,9 @@
         <p class="eyebrow">Histórico</p>
         <h3 id="historico-titulo">Versões</h3>
         <ul class="history-list">
-          <li><strong>build 20122026</strong> <span>(20/12/2026)</span> — Nova versão: atualização da câmera (zoom estável perto das bordas, pulso do Bairro no teto e desfoque uniforme do mapa), Dona Matinta conduz a travessia (lápide na casa/ cemitério), Vale das Andorinhas (impostores nas árvores e divisa contínua) e novas poses de dormir do Kube. <em>Atual.</em></li>
-          <li><strong>guild 19122026</strong> <span>(19/12/2026)</span> — Build anterior de testes.</li>
+          <li><strong>build 26122026</strong> <span>(26/12/2026)</span>: praia e orla na Alphaville, Boteco Cafuné com roda de samba, karaokê e jogos, carreiras ativas (boteco, quiosque, ambulante, salva-vidas, músico), imóveis com várias famílias e aluguel, empresas e o Edifício Trigueiro. Também traz Criar um Awafolk e interface refeitos, gatos no Criar um Awafolk, roupas de praia, renderizador novo a 30 FPS com câmera isométrica, iluminação refeita, escadas e corrimãos novos. <em>Atual.</em></li>
+          <li><strong>build 20122026</strong> <span>(20/12/2026)</span>: câmera mais estável perto das bordas, Dona Matinta conduz a travessia (lápide em casa ou no cemitério), Vale das Andorinhas mais bonito e poses novas de dormir.</li>
+          <li><strong>build 19122026</strong> <span>(19/12/2026)</span>: build anterior de testes.</li>
         </ul>
       </div>
 
@@ -155,27 +345,27 @@
         <span class="tile tile-warn" aria-hidden="true">!</span>
         <div>
           <h3 id="aviso-titulo">Versão experimental de desenvolvimento</h3>
-          <p>Esta versão do AwaVille é destinada a testes. Bugs, problemas de desempenho, funcionalidades incompletas e incompatibilidades podem ocorrer. Saves poderão se tornar incompatíveis com versões futuras.</p>
-          <p>Ao jogar, você poderá contribuir com o desenvolvimento reportando problemas e compartilhando sugestões.</p>
+          <p>Esta versão do AwaVille é para testes. Pode ter bugs, problemas de desempenho, funções incompletas e incompatibilidades. Saves de agora podem não abrir nas próximas versões.</p>
+          <p>Se encontrar um problema ou tiver uma sugestão, conte para a gente. Isso ajuda muito no desenvolvimento.</p>
           <a class="pill pill-ghost" data-bug-link href="#" aria-disabled="true">Reportar um bug</a>
         </div>
       </aside>
     </section>
   </main>
 
+  <div class="wave wave-into-footer" aria-hidden="true"></div>
   <footer class="footer">
-    <div class="footer-brand">
-      <img src="assets/img/logo.svg" alt="" width="40" height="40">
-      <div>
-        <strong>AwaVille</strong>
-        <span>Desenvolvido por awadev</span>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/img/shots/logo-awaville.webp" alt="AwaVille" width="180" height="83">
+        <span>Feito com carinho por awadev, no Brasil.</span>
       </div>
+      <dl class="footer-meta">
+        <div><dt>Status</dt><dd data-site="status">Em desenvolvimento</dd></div>
+        <div><dt>Versão atual</dt><dd data-site="current_version">—</dd></div>
+        <div><dt>Bugs e sugestões</dt><dd><a data-bug-link href="#" aria-disabled="true">Reportar um bug</a></dd></div>
+      </dl>
     </div>
-    <dl class="footer-meta">
-      <div><dt>Status</dt><dd data-site="status">Em desenvolvimento</dd></div>
-      <div><dt>Versão atual</dt><dd data-site="current_version">—</dd></div>
-      <div><dt>Bugs e sugestões</dt><dd><a data-bug-link href="#" aria-disabled="true">Reportar um bug</a></dd></div>
-    </dl>
   </footer>
 
   <script type="module" src="js/main.js"></script>

@@ -34,6 +34,12 @@ Edite `config/site.json`. Um card só fica disponível quando `url`, `version`, 
 
 `date` no formato `AAAA-MM-DD`. `size_bytes` em bytes (o tamanho legível é calculado na página). Campo vazio/nulo = "Download indisponível". O link de reporte de bugs fica em `bug_report.url`.
 
+## Capturas e marca
+
+- Capturas do jogo em `assets/img/shots/` (JPG de até 1600 px, recortadas das pastas de `awaville_historico_testes/`, sem a faixa do HUD).
+- Logo e os dois Awafolks do herói vêm de `assets/arts/menu/` do jogo, convertidos para WebP.
+- `website/.gdignore`: o Godot não importa o site (nem o leva para o `.pck` da exportação).
+
 ## Diorama 3D
 
 - Cena: `js/diorama.js` (Three.js local em `vendor/three/`). Elenco/posições: `js/cast.json`.

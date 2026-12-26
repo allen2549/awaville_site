@@ -1,7 +1,7 @@
 {
   "_doc": "Configuração central da página. Para publicar uma build: preencha version, date (AAAA-MM-DD), size_bytes e url do sistema. Campo vazio/null = download indisponível. Não invente valores.",
   "status": "Em desenvolvimento (indev)",
-  "current_version": "build 20122026",
+  "current_version": "build 26122026",
   "bug_report": {
     "url": "",
     "label": "Reportar um bug"
@@ -10,10 +10,10 @@
     {
       "os": "windows",
       "label": "Windows",
-      "version": "build 20122026",
-      "date": "2026-12-20",
-      "size_bytes": 680345412,
-      "url": "https://drive.google.com/file/d/1dVe_Faele4oiYttvvth8MQ3WyTKU2QhO/view?usp=sharing"
+      "version": "build 26122026",
+      "date": "2026-12-26",
+      "size_bytes": 501365367,
+      "url": "https://drive.google.com/file/d/1RS1fQV2eb7ETzdJ5vifua68q1dsy16rY/view?usp=sharing"
     },
     {
       "os": "linux",
