@@ -1,7 +1,7 @@
 {
-  "_doc": "Configuração central da página. Para publicar uma build: preencha version, date (AAAA-MM-DD), size_bytes e url do sistema. Campo vazio/null = download indisponível. Não invente valores.",
-  "status": "Em desenvolvimento (indev)",
-  "current_version": "build 26122026",
+  "_doc": "Configuração central da página. Para publicar uma build: preencha version, date (AAAA-MM-DD), size_bytes e url do sistema. Campo vazio/null = download indisponível. Não invente valores. \"format\" e \"requirements\" são opcionais e aparecem no cartão.",
+  "status": "Em desenvolvimento",
+  "current_version": "Build 26/12/2026",
   "bug_report": {
     "url": "",
     "label": "Reportar um bug"
@@ -10,10 +10,12 @@
     {
       "os": "windows",
       "label": "Windows",
-      "version": "build 26122026",
+      "version": "Build 26/12/2026",
       "date": "2026-12-26",
       "size_bytes": 501365367,
-      "url": "https://drive.google.com/file/d/1RS1fQV2eb7ETzdJ5vifua68q1dsy16rY/view?usp=sharing"
+      "url": "https://drive.google.com/file/d/1RS1fQV2eb7ETzdJ5vifua68q1dsy16rY/view?usp=sharing",
+      "format": ".zip",
+      "requirements": "Windows 10 ou 11 (64 bits) · placa de vídeo com OpenGL 3.3 · 8 GB de RAM recomendados"
     },
     {
       "os": "linux",

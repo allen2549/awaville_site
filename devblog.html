@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Devblog do AwaVille: diário de desenvolvimento</title>
+  <meta name="description" content="Diário de desenvolvimento do AwaVille: o que mudou em cada build, por que mudou e como foi feito por dentro.">
+  <meta name="theme-color" content="#FFF6E5">
+  <meta property="og:title" content="Devblog do AwaVille">
+  <meta property="og:description" content="Interface refeita, imóveis e empresas, a vila que virou praia e o que vem a seguir.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://allen2549.github.io/awaville_site/devblog.html">
+  <meta property="og:image" content="https://allen2549.github.io/awaville_site/assets/img/og-awaville.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta name="twitter:image" content="https://allen2549.github.io/awaville_site/assets/img/og-awaville.jpg">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"Build 26/12/2026: interface, imóveis, a vila que virou praia e o que vem agora",
+     "datePublished":"2026-12-26","inLanguage":"pt-BR","author":{"@type":"Person","name":"awadev"},
+     "url":"https://allen2549.github.io/awaville_site/devblog.html#build-26122026",
+     "image":"https://allen2549.github.io/awaville_site/assets/img/og-awaville.jpg"}
+  </script>
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://allen2549.github.io/awaville_site/devblog.html">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <link rel="preload" href="assets/fonts/Fredoka-wdth-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/PlusJakartaSans-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="blog-page">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="hud" id="topo">
+    <a class="hud-logo" href="index.html" aria-label="AwaVille, página inicial">
+      <img src="assets/img/logo.svg" alt="" width="34" height="34">
+      <span>AwaVille</span>
+    </a>
+    <nav class="hud-nav" aria-label="Site">
+      <a href="index.html#jogo">O jogo</a>
+      <a href="index.html#galeria">Galeria</a>
+      <a href="index.html#novidades">Novidades</a>
+      <a href="devblog.html" aria-current="page">Devblog</a>
+    </nav>
+    <a class="pill pill-primary hud-cta" href="index.html#download">Baixar grátis</a>
+  </header>
+
+  <main id="conteudo" class="blog">
+    <header class="blog-head">
+      <p class="eyebrow">Devblog</p>
+      <h1>Diário de desenvolvimento</h1>
+      <p class="muted">O que mudou em cada build, por que mudou e como ficou por dentro, contado por quem faz o jogo.</p>
+    </header>
+
+    <nav class="blog-index" aria-label="Posts" hidden>
+      <ol role="list">
+        <li><a href="#build-26122026"><time datetime="2026-12-26">26/12/2026</time> Build 26/12/2026: interface, imóveis, a vila que virou praia e o que vem agora</a></li>
+      </ol>
+    </nav>
+
+    <article class="post" id="build-26122026" aria-labelledby="post-1-titulo">
+      <header class="post-head">
+        <p class="post-meta"><time datetime="2026-12-26">26 de dezembro de 2026</time> · awadev · leitura de uns 10 minutos</p>
+        <h2 id="post-1-titulo">Build 26/12/2026: interface, imóveis, a vila que virou praia e o que vem agora</h2>
+      </header>
+
+      <p class="post-lead">Foi a build com mais mudanças até hoje: seis dias de trabalho e mais de cem alterações registradas no código. Quero contar o que entrou, por que entrou e, principalmente, o que aprendi no caminho. Fica técnico em alguns trechos. É de propósito.</p>
+
+      <nav class="toc" aria-label="Neste post">
+        <p>Neste post</p>
+        <ol>
+          <li><a href="#interface">A interface, ouvindo o retorno das builds anteriores</a></li>
+          <li><a href="#imoveis">Imóveis e empresas</a></li>
+          <li><a href="#vila">A vila cresceu: praia, boteco e gente trabalhando</a></li>
+          <li><a href="#desempenho">Trocar de renderizador no meio do caminho</a></li>
+          <li><a href="#proximos">Os próximos passos</a></li>
+        </ol>
+      </nav>
+
+      <section id="interface" aria-labelledby="h-interface">
+        <h3 id="h-interface">1. A interface, ouvindo o retorno das builds anteriores</h3>
+        <p>O retorno que mais ouvi das builds anteriores foi sobre a interface. Dava para jogar, mas a informação estava espalhada. O relógio, a velocidade, o saldo e as abas da Vida moravam numa pílula no topo da tela. O catálogo misturava compra e construção. Terreno, pintura e telhado abriam cada um seu painel flutuante. E as Opções eram um modal no meio da tela, que cobria o jogo.</p>
+        <p>Resolvi parar de remendar e reorganizar tudo numa estrutura que quem joga simulador de vida já conhece de olhos fechados: um <strong>núcleo</strong> fixo no canto inferior esquerdo, com retrato, tempo, velocidade e dinheiro, e uma <strong>bandeja</strong> ao lado que muda de conteúdo conforme o modo. Vida, Compra, Construção, Opções, Mapa e Vizinhança passaram a usar o mesmo componente, com as mesmas medidas, a mesma cor de ação e os mesmos ícones.</p>
+        <p>Por dentro, a decisão mais importante foi <strong>não</strong> mexer nos sistemas que a interface só consome. Compra e Construção continuam sendo o mesmo modo de jogo, com o tempo pausado, e a separação entre os dois é só de interface. A velocidade continua com os multiplicadores 1×, 2× e 3×. Os painéis da Vida (Necessidades, Persona, Habilidades, Carreira, Relações, Memórias) foram reaproveitados dentro da bandeja nova, em vez de reescritos. Isso deixou a mudança grande para quem olha e pequena para o código do jogo, que é o que eu queria.</p>
+        <p>O Criar um Awafolk veio junto. Agora ele tem um estúdio fotográfico de verdade para a foto da família, ajuste do formato da cabeça e do corpo e os gatos no mesmo fluxo, com pelagem, cor e personalidade. Os ajustes de forma têm limites: testei os extremos lado a lado e cortei onde o boneco começava a estragar.</p>
+        <p>Por fim, a câmera. O jogo agora usa a <strong>isométrica fixa</strong> como câmera do jogador, com zoom de 5 a 34. Escolher um ângulo só mudou também o jeito de trabalhar: toda animação, objeto e cenário passou a ser validado nesse enquadramento, nos quatro lados. O que o jogador nunca vê não deveria existir no mundo, porque pesa sem mostrar nada.</p>
+      </section>
+
+      <section id="imoveis" aria-labelledby="h-imoveis">
+        <h3 id="h-imoveis">2. Imóveis e empresas</h3>
+        <p>Até aqui, um lote tinha uma família, e ponto. Essa regra estava espalhada pelo código: a pergunta "qual família mora neste lote" era feita em mais de trinta arquivos, em cerca de oitenta lugares diferentes. Para ter prédios, aluguel e comércio de verdade, eu precisava quebrar essa regra sem quebrar o resto.</p>
+        <p>A solução foi criar <strong>unidades dentro do lote</strong>. Um lote pode ser residencial, comercial ou misto, e cada unidade (apartamento, loja, área comum) fica salva no próprio registro do lote. Cada família aponta para a sua unidade. A pergunta antiga continua funcionando: ela devolve a família em jogo daquele lote, e aqueles oitenta lugares seguiram certos sem que eu precisasse mexer em cada um.</p>
+        <p>Com as unidades no lugar, o resto foi encaixando no que já existia:</p>
+        <ul>
+          <li><strong>Acesso e privacidade:</strong> a regra de quem pode entrar passou a ser por unidade. Apartamento é só para moradores e convidados, e o interior de uma unidade privada fica escondido quando ninguém da família em jogo está lá. É o mesmo mecanismo que já escondia o interior dos lotes fechados.</li>
+          <li><strong>Aluguel e condomínio:</strong> não criei uma conta nova. Eles entram como linhas da mesma fatura semanal da água e da luz (fecha na segunda e vence na quinta), e o pagamento é repartido para o dono do imóvel ou para o caixa do condomínio. Inadimplência, despejo e herança seguem as regras que o dinheiro já tinha.</li>
+          <li><strong>Empresas:</strong> o mercadinho era uma "empresa abstrata", em que receita e custo não fechavam caixa. Agora, quando o lote tem uma empresa, o dinheiro passa pelo caixa dela, os salários saem de lá, e há preço, horário, estoque por unidade e mercadoria com placa de vendido.</li>
+          <li><strong>Patrimônio:</strong> um painel novo junta imóveis, empresas e o que cada um rende. Ele usa o mesmo molde de modal com abas do painel de finanças.</li>
+        </ul>
+        <p>Para testar tudo junto, construí na Alphaville o <strong>Edifício Trigueiro</strong>: uma padaria no térreo e dois kitnets em cima. O forno da padaria reaproveita a animação do fogão. A mudança de família agora também pode ser feita pelo mapa. Ainda falta o zelador como carreira ativa e imóveis que se ocupam sozinhos com o tempo. Os dois estão anotados.</p>
+      </section>
+
+      <section id="vila" aria-labelledby="h-vila">
+        <h3 id="h-vila">3. A vila cresceu: praia, boteco e gente trabalhando</h3>
+        <p>A Alphaville era um quadrado de 72 por 72 metros, com o mar encostado na borda. Não havia como crescer para o sul sem atravessar o limite do mundo. Por isso a primeira fase da expansão foi só de mapa: a grade passou para 96 metros sem mudar nenhum lote de lugar. Com espaço sobrando, a vila virou vilarejo costeiro, com enseada, mar aberto, serra com mata, estrada que atravessa e a praia inteira nadável.</p>
+        <p>Em cima disso entraram três coisas:</p>
+        <ul>
+          <li><strong>Praia:</strong> espreguiçadeira, banho de sol com protetor (e queimadura sem ele), vôlei, quiosque, luau com fogueira e salva-vidas com bandeira de risco e resgate no mar.</li>
+          <li><strong>Boteco Cafuné:</strong> o antigo café virou boteco, com atendimento no balcão e na mesa, cardápio, bebida e embriaguez, roda de samba, karaokê, dominó, sinuca, futebol na TV e uma programação fixa da semana, que roda pelo mesmo calendário das festas.</li>
+          <li><strong>Carreiras ativas:</strong> garçom, cozinheiro, bartender, quiosqueiro, serviços gerais, músico de roda, vendedor ambulante e salva-vidas. Todas seguem o mesmo padrão de "posto" do mercadinho, e o salário sai do trabalho feito de verdade. Os funcionários que vêm de fora deixaram de ser bonecos parados: viraram moradores de passagem, que chegam para o turno e vão embora.</li>
+        </ul>
+        <p>Isso trouxe muita animação nova. Para não carregar tudo de uma vez, as animações do Awafolk foram divididas em <strong>pacotes por tema</strong>. Um arquivo base guarda o corpo, o rosto e 19 movimentos essenciais, e os outros vêm em pacotes separados (praia, bar, música, cozinha…). Refazer o pacote da praia agora não mexe em nenhum byte do pacote do bar, e há um teste que garante isso.</p>
+      </section>
+
+      <section id="desempenho" aria-labelledby="h-desempenho">
+        <h3 id="h-desempenho">4. Trocar de renderizador no meio do caminho</h3>
+        <p>Essa foi a decisão mais difícil da build. Medi o jogo num notebook com vídeo integrado (Intel Iris Xe), que é o tipo de máquina que eu quero atender. Com o renderizador antigo, a casa inicial da Alphaville rodava a <strong>18,7 FPS</strong>, com quedas até 6,2 FPS nos piores momentos e mais de seis mil chamadas de desenho por quadro (cada objeto que a placa de vídeo precisa desenhar separadamente). O processo nascia com quase 1 GB de memória antes de abrir qualquer mundo.</p>
+        <p>Troquei para o renderizador <strong>Compatibility</strong> do Godot (a parte do motor que desenha a tela, numa versão feita para placas de vídeo modestas, sobre OpenGL 3). Trocar o renderizador não deixa o jogo rápido sozinho, e a troca quebrou bastante coisa no caminho. Algumas lições:</p>
+        <ul>
+          <li><strong>A luz é calculada em sRGB</strong> (o espaço de cor da tela, em vez do espaço linear usado pelo renderizador antigo). Qualquer intensidade acima de 1 satura muito mais rápido, e o meio-dia "estourado" que apareceu nos primeiros testes vinha daí. Shaders próprios com cor linear saíam escuros (0,21 onde deveria ser 0,5), então criei uma função comum de correção para vegetação, sujeira do piso e árvores de fundo.</li>
+          <li><strong>A sombra das lâmpadas era o lag das 18h.</strong> Ao anoitecer, acendiam de 35 a 41 lâmpadas com sombra, e cada uma redesenhava tudo em volta. Tirei a sombra delas e compensei com sombra de contato sob Awafolks, gatos e objetos. Nas medições de controle de qualidade, a cena de comércio foi de 17,8 para 40,3 FPS, e as chamadas de desenho caíram de 10.850 para 1.114.</li>
+          <li><strong>Engasgo não é FPS baixo, é pico.</strong> Os travamentos que dava para sentir eram quadros isolados de 90 a 450 ms. O maior culpado era a chegada de carro: para escolher a vaga, o jogo fazia uma busca de caminho completa por vaga candidata, tudo no mesmo quadro. Passei a guardar as caminhadas já calculadas, coloquei as chegadas numa fila (uma por quadro) e espalhei a atualização da vida dos moradores, que acontecia toda de uma vez, entre vários quadros. A rajada de 457 ms das 10h da manhã virou oito quadros de 10 a 40 ms.</li>
+          <li><strong>Para medir de verdade,</strong> o jogo agora tem um relatório de engasgos. Quando o FPS despenca, ele grava qual script, qual sistema do tique e quais nós foram criados naquele quadro. Dá para ligar em Opções › Desenvolvedor.</li>
+        </ul>
+        <p>Sendo honesto sobre onde estou: o jogo agora tem trava em 30 FPS, e a maioria das cenas fica nela. A cena mais pesada, com a vila inteira rodando, ainda fica abaixo disso (22,5 FPS na última medição). A meta continua sendo 30 FPS estáveis, sem engasgo, e memória perto de 500 MB. Esse é o trabalho das próximas builds.</p>
+      </section>
+
+      <section id="proximos" aria-labelledby="h-proximos">
+        <h3 id="h-proximos">5. Os próximos passos</h3>
+        <p>Depois de uma build que abriu tanta frente, o próximo ciclo é de <strong>firmar o chão</strong>, não de abrir mais. Em ordem:</p>
+        <ol>
+          <li><strong>Refinar a experiência base.</strong> O dia a dia de uma família (acordar, comer, trabalhar, conversar, dormir) precisa ser gostoso antes de qualquer sistema novo. Isso inclui fechar os 30 FPS estáveis na vila povoada.</li>
+          <li><strong>Desenvolver o Vale das Andorinhas.</strong> O segundo mundo já tem rua, mata em camadas, água e relevo, mas ainda está vazio. Ele vai ganhar lotes, famílias e identidade própria.</li>
+          <li><strong>Tutorial básico.</strong> Hoje quem abre o jogo pela primeira vez aprende sozinho. Quero um começo guiado e curto: criar a família, mudar para a casa, comprar um objeto e cuidar das necessidades.</li>
+          <li><strong>Refinamento de animações e modelos.</strong> Braço que atravessa objeto, mão fora do lugar, transição brusca, objeto com proporção esquisita. Tudo revisado no ângulo da câmera do jogo, nos quatro lados.</li>
+          <li><strong>Ajuste de bugs.</strong> Cada problema que eu encontrar, ou que chegar até mim, entra na fila. É a forma mais direta de deixar a próxima build melhor.</li>
+        </ol>
+        <p>Obrigado por jogar uma versão em desenvolvimento. Cada build tem um pouco de tudo o que vocês me mandam.</p>
+        <p class="signature">— awadev</p>
+        <p class="bio">Sou o awadev, e desenvolvo o AwaVille de forma independente, no Brasil. A ideia é um simulador de vida com identidade própria: acolhedor, leve o bastante para computadores modestos e com a nossa cara.</p>
+      </section>
+    </article>
+
+    <aside class="blog-cta">
+      <h2>Quer ver isso tudo funcionando?</h2>
+      <p class="muted">A Build 26/12/2026 é grátis e está disponível para Windows.</p>
+      <a class="pill pill-primary pill-lg" href="index.html#download">Baixar grátis para Windows</a>
+    </aside>
+  </main>
+
+  <div class="wave wave-into-footer" aria-hidden="true"></div>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/img/shots/logo-awaville.webp" alt="AwaVille" width="180" height="97" loading="lazy">
+        <span>Feito com carinho por awadev, no Brasil.</span>
+      </div>
+      <nav class="footer-links" aria-label="Rodapé">
+        <a href="index.html">Início</a>
+        <a href="index.html#download">Baixar</a>
+        <a href="devblog.html">Devblog</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

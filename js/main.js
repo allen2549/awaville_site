@@ -38,7 +38,7 @@ function renderDownload(d) {
   card.innerHTML = `
     <div class="dl-head">
       <span class="tile" aria-hidden="true"><i class="ico ico-laptop"></i></span>
-      <div><p class="eyebrow" style="margin:0">Sistema operacional</p><h3 id="dl-${esc(d.os)}">${esc(d.label)}</h3></div>
+      <div><h3 id="dl-${esc(d.os)}">${esc(d.label)}</h3></div>
       <span class="dl-badge ${ready ? 'on' : 'off'}">${ready ? 'Disponível' : 'Indisponível'}</span>
     </div>
     <dl>
@@ -47,8 +47,10 @@ function renderDownload(d) {
       ${row('Tamanho', size)}
     </dl>`;
   if (ready) {
-    card.append(el('a', { class: 'pill pill-primary', href: d.url, download: '', rel: 'noopener' },
-      `${DOWNLOAD_ICON} Baixar para ${esc(d.label)}`));
+    const fmt = d.format ? `${esc(d.format)}, ` : '';
+    card.append(el('a', { class: 'pill pill-primary', href: d.url, rel: 'noopener' },
+      `${DOWNLOAD_ICON} Baixar grátis para ${esc(d.label)} (${fmt}${esc(size)})`));
+    if (d.requirements) card.append(el('p', { class: 'dl-req' }, `<strong>Requisitos:</strong> ${esc(d.requirements)}`));
   } else {
     card.append(el('button', { class: 'pill', type: 'button', disabled: '', 'aria-disabled': 'true' },
       `${DOWNLOAD_ICON} Download indisponível`));
@@ -62,22 +64,30 @@ function applyConfig(cfg) {
     const v = cfg[node.dataset.site];
     if (v) node.textContent = v;
   }
+  // Canal de bug: só aparece quando existe de verdade (bug_report.url no site.json).
   const bug = cfg.bug_report || {};
-  for (const a of document.querySelectorAll('[data-bug-link]')) {
-    if (bug.url) {
+  if (bug.url) {
+    for (const a of document.querySelectorAll('[data-bug-link]')) {
       a.href = bug.url;
-      a.removeAttribute('aria-disabled');
       a.target = '_blank';
       a.rel = 'noopener';
       if (bug.label) a.textContent = bug.label;
-    } else {
-      a.removeAttribute('href');
-      a.title = 'Canal de reporte ainda não configurado';
-      a.textContent = 'Canal de reporte em breve';
     }
+    for (const w of document.querySelectorAll('[data-bug-wrap]')) w.hidden = false;
   }
+  for (const d of cfg.downloads || []) {
+    const size = formatSize(d.size_bytes);
+    for (const n of document.querySelectorAll(`[data-dl-size="${d.os}"]`)) if (size) n.textContent = size;
+  }
+  // Só os sistemas com build publicada ganham cartão; os outros viram uma linha discreta.
   const box = document.getElementById('downloads');
-  box.replaceChildren(...(cfg.downloads || []).map(renderDownload));
+  const all = cfg.downloads || [];
+  const live = all.filter((d) => d.url && d.version && d.date && formatSize(d.size_bytes));
+  const soon = all.filter((d) => !live.includes(d));
+  const nodes = live.map(renderDownload);
+  if (soon.length) nodes.push(el('p', { class: 'dl-soon' }, soon.map((d) => `${esc(d.label)}: ainda sem data.`).join(' ')));
+  box.classList.toggle('downloads-single', live.length === 1);
+  box.replaceChildren(...nodes);
   observeReveal(box.querySelectorAll('.reveal'));
 }
 
@@ -145,6 +155,53 @@ async function startDiorama() {
   }
 }
 
+// O diorama baixa ~8 MB (three.js + modelos): só começa quando a seção chega perto da tela.
+// No celular ou com economia de dados, mostra a imagem e espera o toque no botão.
+function scheduleDiorama() {
+  const host = document.getElementById('diorama');
+  const lite = window.matchMedia('(max-width: 640px)').matches || navigator.connection?.saveData;
+  if (lite || !('IntersectionObserver' in window)) {
+    const img = document.getElementById('diorama-fallback');
+    img.hidden = false;
+    document.getElementById('diorama-canvas').hidden = true;
+    const btn = document.getElementById('diorama-start');
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      btn.hidden = true;
+      img.hidden = true;
+      document.getElementById('diorama-canvas').hidden = false;
+      document.getElementById('diorama-loading').hidden = false;
+      startDiorama();
+    }, { once: true });
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    document.getElementById('diorama-loading').hidden = false;
+    startDiorama();
+  }, { rootMargin: '200px 0px' });
+  io.observe(host);
+}
+
+// Galeria: setas para quem usa mouse (rolar de lado com a roda não é óbvio).
+for (const btn of document.querySelectorAll('[data-gallery-step]')) {
+  btn.addEventListener('click', () => {
+    const g = document.querySelector('.gallery');
+    g.scrollBy({ left: Number(btn.dataset.galleryStep) * Math.max(320, g.clientWidth * 0.6), behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+}
+
+// Topo: troca a captura pelos botões (sem rotação automática).
+for (const tab of document.querySelectorAll('.hero-tab')) {
+  tab.addEventListener('click', () => {
+    const img = document.getElementById('hero-shot');
+    img.src = tab.dataset.src;
+    img.alt = tab.dataset.alt;
+    for (const t of document.querySelectorAll('.hero-tab')) t.setAttribute('aria-pressed', String(t === tab));
+  });
+}
+
 observeReveal(document.querySelectorAll('.reveal'));
 loadConfig();
-startDiorama();
+scheduleDiorama();
