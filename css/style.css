@@ -416,3 +416,27 @@ p { margin: 0 0 .9em; }
   .hud-logo span { font-size: 1.05rem; }
   .hud-mobile-link { padding: 0 .5rem; }
 }
+
+/* Arte de divulgação: sempre identificada, nunca passa por captura */
+.hero-frame, .snap:not(.snap-small) { position: relative; }
+.art-tag { position: absolute; right: 14px; bottom: 14px; padding: .2rem .6rem; border-radius: 999px;
+  background: rgba(15, 23, 42, .62); color: #fff; font: 600 .75rem/1.4 var(--body); letter-spacing: .02em; pointer-events: none; }
+.snap .art-tag { right: 20px; bottom: 24px; }
+.hero-frame .art-tag { right: 12px; bottom: 12px; }
+.feature-media .snap:not(.snap-small) .art-tag { top: 20px; bottom: auto; }
+
+/* Terceira rodada: arte sempre ao lado da prova real */
+.art-tag { font-size: .8125rem; background: #1E2A44; }
+.art-tag.is-real, .shot-tag { background: #1F7A45; }
+.shot-tag { position: absolute; left: 16px; top: 16px; padding: .2rem .6rem; border-radius: 999px; color: #fff;
+  font: 600 .8125rem/1.4 var(--body); pointer-events: none; }
+.snap-small .shot-tag, .snap-mini .shot-tag { left: 14px; top: 14px; }
+.pillar-media { position: relative; padding-bottom: 9%; }
+.snap-mini { position: absolute; width: 40%; right: -3%; bottom: -2%; transform: rotate(2.5deg); padding: 6px 6px 8px; }
+.snap-mini img { aspect-ratio: 16 / 10; }
+.diorama-section .quote, .gallery-section .quote { margin: .6rem auto 0; }
+.hud-mobile-link { border: 1px solid var(--border); border-radius: 999px; min-height: 40px !important; }
+@media (max-width: 640px) { .hud-mobile-link { margin-right: .4rem; } }
+.pillar .snap:not(.snap-mini) { position: relative; }
+.pillar .snap.snap-mini { position: absolute; }
+.pillar-media .art-tag { top: 20px; bottom: auto; }

@@ -81,23 +81,6 @@ function buildGround(scene) {
 }
 
 // Nuvens de cubos que passeiam em volta da ilha.
-function buildClouds(scene) {
-  const clouds = [];
-  const white = mat(0xFFFFFF, { roughness: 1 });
-  for (const [x, y, z, s] of [[1.5, 7, -8, 1], [-7.5, 6.5, -1, 0.75]]) {
-    const c = new THREE.Group();
-    c.add(box(1.6, 0.7, 1.0, white, 0, 0, 0, { cast: false }));
-    c.add(box(1.0, 0.9, 0.9, white, 0.5, 0.35, 0, { cast: false }));
-    c.add(box(0.8, 0.6, 0.8, white, -0.6, 0.2, 0.1, { cast: false }));
-    c.scale.setScalar(s);
-    c.position.set(x, y, z);
-    c.userData.base = c.position.clone();
-    c.userData.phase = Math.random() * 6;
-    scene.add(c);
-    clouds.push(c);
-  }
-  return clouds;
-}
 
 // Casa térrea de fachada amarela, barrado, beiral e telhado de duas águas de telha cerâmica.
 function buildHouse(scene) {
@@ -398,7 +381,7 @@ export async function mountDiorama({ host, canvas, status, bubble, controls, red
   scene.add(world);
   buildGround(world);
   const { frontZ } = buildHouse(world);
-  const clouds = buildClouds(scene);
+  const clouds = []; // nuvens saíam cortadas pelo enquadramento e pareciam blocos soltos
 
   const loader = new GLTFLoader();
   const [cast, meta] = await Promise.all([

@@ -198,6 +198,9 @@ for (const tab of document.querySelectorAll('.hero-tab')) {
     const img = document.getElementById('hero-shot');
     img.src = tab.dataset.src;
     img.alt = tab.dataset.alt;
+    const tag = document.getElementById('hero-tag');
+    tag.textContent = tab.dataset.tag;
+    tag.classList.toggle('is-real', tab.dataset.tag === 'Captura real');
     for (const t of document.querySelectorAll('.hero-tab')) t.setAttribute('aria-pressed', String(t === tab));
   });
 }
